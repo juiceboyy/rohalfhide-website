@@ -126,6 +126,8 @@ function initAudioPlayer() {
   });
 
   audio.addEventListener('ended', () => setTrack(currentIdx + 1, true));
+  audio.addEventListener('play', () => updatePlayState(true));
+  audio.addEventListener('pause', () => updatePlayState(false));
 
   progressContainer?.addEventListener('click', (e) => {
     const rect = progressContainer.getBoundingClientRect();
