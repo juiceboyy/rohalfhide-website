@@ -1,0 +1,155 @@
+---
+import liveVideosData from '../data/live-videos.json';
+
+interface LiveVideo {
+  id: string;
+  title: string;
+  location: string;
+  duration: string;
+  description: string;
+  orientation: 'landscape' | 'portrait';
+  videoSrc: string;
+  previewSrc: string;
+  poster: string;
+  previewWidth: number;
+  previewHeight: number;
+}
+
+const liveVideos = liveVideosData as LiveVideo[];
+---
+
+<section id="live" class="py-24 bg-surface-base shadow-divider-t">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 space-y-12">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 shadow-divider-b">
+      <div class="space-y-3 max-w-xl">
+        <h2 class="font-serif font-semibold text-4xl sm:text-5xl tracking-[-0.04em] leading-[1.05] text-surface-ink">
+          Live
+        </h2>
+        <p class="font-sans font-normal text-base text-surface-muted leading-relaxed">
+          Acoustic performances on stage.
+        </p>
+      </div>
+
+      <a
+        href="https://youtube.com/rohalfhide"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-accent hover:text-accent-hover transition-colors duration-150 rounded-sm focus-ring self-start sm:self-auto"
+      >
+        <span>Watch on YouTube</span>
+        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Live Videos Grid -->
+    <div id="live-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {liveVideos.map((video) => (
+        <article
+          data-live-video-card
+          class="group flex flex-col bg-surface-raised/50 hover:bg-surface-raised/80 rounded-2xl overflow-hidden shadow-hairline hover:shadow-hairline-strong transition-all duration-300"
+        >
+          <button
+            type="button"
+            data-live-video-trigger
+            data-video-src={video.videoSrc}
+            data-video-title={video.title}
+            data-video-location={video.location}
+            data-orientation={video.orientation}
+            aria-label={`Watch live video: ${video.title}`}
+            class="relative block w-full aspect-[16/10] overflow-hidden bg-surface-void text-left cursor-pointer focus-ring"
+          >
+            <video
+              loading="lazy"
+              preload="none"
+              muted
+              loop
+              playsinline
+              width={video.previewWidth}
+              height={video.previewHeight}
+              src={video.previewSrc}
+              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            ></video>
+            <img
+              src={video.poster}
+              alt={`${video.title} live`}
+              width="960"
+              height="600"
+              loading="lazy"
+              class="live-video-poster absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 pointer-events-none"
+              style="opacity: 1;"
+            />
+            <span class="absolute inset-0 bg-surface-void/20 group-hover:bg-surface-void/10 transition-colors duration-200 flex items-center justify-center pointer-events-none">
+              <span class="w-12 h-12 rounded-full bg-surface-void/75 backdrop-blur-md text-surface-ink shadow-hairline-strong group-hover:bg-surface-ink group-hover:text-surface-void flex items-center justify-center transition-all duration-150">
+                <svg class="w-4 h-4 fill-current translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="p-6 flex flex-col flex-grow space-y-3">
+            <div class="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.16em]">
+              <span class="text-accent">{video.location}</span>
+              <span class="text-surface-subtle">{video.duration}</span>
+            </div>
+
+            <h3 class="font-serif font-medium text-2xl text-surface-ink group-hover:text-accent transition-colors duration-150 leading-snug">
+              {video.title}
+            </h3>
+
+            <p class="font-sans font-normal text-sm text-surface-muted leading-relaxed">
+              {video.description}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Native Modal Video Player -->
+  <dialog
+    id="live-video-dialog"
+    closedby="any"
+    aria-labelledby="live-video-dialog-title"
+    class="p-0 bg-transparent text-surface-ink m-auto max-w-none w-[min(92vw,56rem)] overflow-visible"
+  >
+    <div class="space-y-3">
+      <div class="flex items-center justify-between gap-4 px-1">
+        <div class="min-w-0">
+          <h1 id="live-video-dialog-title" class="font-serif font-medium text-lg sm:text-xl text-surface-ink truncate"></h1>
+          <p id="live-video-dialog-location" class="font-mono text-xs uppercase tracking-[0.16em] text-surface-muted"></p>
+        </div>
+
+        <form method="dialog">
+          <button
+            type="submit"
+            autofocus
+            aria-label="Close video"
+            class="p-2 rounded-full bg-surface-raised/80 hover:bg-surface-raised text-surface-muted hover:text-surface-ink shadow-hairline transition-colors focus-ring"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div
+        id="live-video-dialog-frame"
+        class="w-full aspect-video max-h-[78vh] rounded-2xl overflow-hidden bg-black shadow-hairline-strong"
+      >
+        <video
+          id="live-video-dialog-player"
+          controls
+          playsinline
+          class="w-full h-full object-contain bg-black"
+        ></video>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script src="../scripts/live-videos.ts"></script>

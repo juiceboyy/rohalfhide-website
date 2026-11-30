@@ -1,0 +1,28 @@
+[
+  {
+    "id": "your-morning-smile",
+    "title": "Your Morning Smile",
+    "location": "Live at PX, Volendam",
+    "duration": "2:00",
+    "description": "Live performance at PX in Volendam with warm acoustic guitar and playful jazzy timing.",
+    "orientation": "landscape",
+    "videoSrc": "/video/live/your-morning-smile.mp4",
+    "previewSrc": "/video/live/your-morning-smile-preview.mp4",
+    "poster": "/images/live/your-morning-smile-poster.jpg",
+    "previewWidth": 854,
+    "previewHeight": 480
+  },
+  {
+    "id": "maybe",
+    "title": "Maybe",
+    "location": "Live in Toulouse",
+    "duration": "1:28",
+    "description": "Intimate cafe performance in Toulouse, France, stripped back to voice and acoustic guitar.",
+    "orientation": "portrait",
+    "videoSrc": "/video/live/maybe.mp4",
+    "previewSrc": "/video/live/maybe-preview.mp4",
+    "poster": "/images/live/maybe-poster.jpg",
+    "previewWidth": 392,
+    "previewHeight": 848
+  }
+]
