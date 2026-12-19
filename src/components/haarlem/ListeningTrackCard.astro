@@ -1,0 +1,139 @@
+---
+interface Props {
+  indexLabel: string;
+  artist: string;
+  title: string;
+  year?: string;
+  status: string;
+  role: string;
+  description: string;
+  audioBasePath: string;
+  placeholderFilename: string;
+  cover?: string;
+  portfolioLink?: {
+    href: string;
+    label: string;
+  };
+}
+
+const {
+  indexLabel,
+  artist,
+  title,
+  year,
+  status,
+  role,
+  description,
+  audioBasePath,
+  placeholderFilename,
+  cover,
+  portfolioLink
+} = Astro.props;
+---
+
+<article
+  data-listening-card
+  class="bg-surface-raised/70 rounded-2xl shadow-hairline p-6 sm:p-7 flex flex-col justify-between gap-6"
+>
+  <div class="space-y-4">
+    <div class="flex items-start gap-4">
+      {cover ? (
+        <img
+          src={cover}
+          alt={`${artist} - ${title}`}
+          width="64"
+          height="64"
+          loading="eager"
+          class="w-16 h-16 rounded-xl object-cover bg-surface-base shadow-hairline shrink-0"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          class="w-16 h-16 rounded-xl bg-surface-base shadow-hairline flex items-center justify-center shrink-0"
+        >
+          <span class="font-mono text-sm tracking-[0.12em] text-accent">{indexLabel}</span>
+        </div>
+      )}
+
+      <div class="min-w-0 space-y-1">
+        <p class="font-mono text-xs text-surface-subtle leading-snug">
+          <span class="text-accent mr-2">{indexLabel}</span>
+          <span>{status}</span>
+          {year && <span> ({year})</span>}
+        </p>
+        <h2 class="font-serif font-semibold text-2xl tracking-[-0.02em] leading-snug text-surface-ink">
+          {title}
+          <span class="block font-sans font-normal text-sm text-surface-muted mt-0.5">{artist}</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="space-y-2 pt-1">
+      <p class="font-mono text-xs text-surface-subtle">
+        Rol: <span class="text-surface-muted">{role}</span>
+      </p>
+      <p class="font-sans font-normal text-sm text-surface-muted leading-relaxed">
+        {description}
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-4 pt-5 shadow-divider-t">
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        data-play-btn
+        aria-label="Speel track af"
+        aria-pressed="false"
+        class="w-11 h-11 rounded-full bg-surface-ink hover:bg-white text-surface-void flex items-center justify-center shrink-0 transition-colors duration-150 focus-ring"
+      >
+        <svg data-play-icon class="w-4 h-4 fill-current translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg data-pause-icon class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+      </button>
+
+      <div class="flex-grow min-w-0 space-y-2">
+        <div
+          data-progress-container
+          role="slider"
+          tabindex="0"
+          aria-label={`Zoekpositie voor ${title}`}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          class="w-full bg-white/[0.12] h-1.5 rounded-full cursor-pointer relative touch-none focus-ring"
+        >
+          <div data-progress-bar class="bg-accent h-1.5 rounded-full w-0 pointer-events-none"></div>
+        </div>
+        <div class="flex justify-between font-mono text-xs text-surface-subtle">
+          <span data-current-time>0:00</span>
+          <span data-total-duration>--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <audio data-audio-el preload="metadata">
+      <source src={`${audioBasePath}.mp3`} type="audio/mpeg" />
+      <source src={`${audioBasePath}.wav`} type="audio/wav" />
+    </audio>
+
+    <p data-audio-placeholder-note class="hidden font-mono text-[11px] text-surface-subtle leading-relaxed">
+      Audiobestand nog niet geplaatst: public/audio/{placeholderFilename} (of .wav)
+    </p>
+
+    {portfolioLink && (
+      <div class="pt-1">
+        <a
+          href={portfolioLink.href}
+          class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-accent hover:text-accent-hover transition-colors duration-150 rounded-sm focus-ring"
+        >
+          <span>{portfolioLink.label}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    )}
+  </div>
+</article>

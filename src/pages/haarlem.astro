@@ -1,0 +1,160 @@
+---
+/**
+ * Speciale noindex-luisterpagina voor de sollicitatie bij Conservatorium Haarlem (Inholland).
+ *
+ * Audiobestanden plaatsen in:
+ * - public/audio/salma-kebab.mp3 (of public/audio/salma-kebab.wav)
+ * - public/audio/mwendwa.mp3 (of public/audio/mwendwa.wav)
+ *
+ * Zodra de bestanden in public/audio/ staan, werken beide spelers direct zonder code-aanpassingen.
+ * Voeg deze route niet toe aan het hoofdmenu of een sitemap.
+ */
+import Layout from '../layouts/Layout.astro';
+import ListeningTrackCard from '../components/haarlem/ListeningTrackCard.astro';
+import HaarlemProfile from '../components/haarlem/HaarlemProfile.astro';
+---
+
+<Layout
+  lang="nl"
+  noindex={true}
+  hideChrome={true}
+  title="Luistervoorbeelden - Sollicitatie Conservatorium Haarlem | Ronald van Holst (Ro Halfhide)"
+  description="Luistervoorbeelden voor de sollicitatie van Ronald van Holst (Ro Halfhide) als Art Coach / Music Production Teacher bij Conservatorium Haarlem."
+>
+  <!-- Minimal Top Bar -->
+  <div class="bg-surface-void shadow-divider-b">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between gap-4">
+      <a href="/" aria-label="Terug naar Ro Halfhide" class="inline-flex items-center rounded-sm focus-ring">
+        <img
+          src="/images/logo-header.webp"
+          alt="Ro Halfhide"
+          width="478"
+          height="265"
+          class="h-7 sm:h-8 w-auto object-contain opacity-95"
+        />
+      </a>
+      <a
+        href="/producer"
+        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-surface-muted hover:text-surface-ink transition-colors duration-150 rounded-sm focus-ring"
+      >
+        <span>Producerportfolio</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header / Intro + Two Listening Cards -->
+  <section class="py-12 sm:py-16 lg:py-20 bg-surface-void">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div class="space-y-4 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1 pb-3 shadow-divider-b font-mono text-xs uppercase tracking-[0.16em] text-surface-subtle">
+          <span>Sollicitatie Conservatorium Haarlem (Inholland)</span>
+          <span>Art Coach / Music Production Teacher</span>
+        </div>
+
+        <h1 class="font-serif font-semibold text-3xl sm:text-5xl lg:text-[54px] tracking-[-0.035em] leading-[1.06] text-surface-ink">
+          Luistervoorbeelden - Sollicitatie Conservatorium Haarlem
+        </h1>
+
+        <p class="font-mono text-xs sm:text-sm text-accent leading-relaxed">
+          Ronald van Holst (artiestennaam: Ro Halfhide) | Art Coach / Music Production Teacher
+        </p>
+
+        <p class="font-sans font-normal text-base sm:text-lg text-surface-muted leading-relaxed max-w-2xl pt-1">
+          Mijn basis ligt bij bands en singer-songwriters, maar in mijn studio werk ik veel met beats, samples en synths in Logic Pro (Mac en iPad). Op deze pagina staan twee voorbeelden waarin elektronica duidelijk hoorbaar is.
+        </p>
+      </div>
+
+      <!-- Two Equal Listening Example Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <ListeningTrackCard
+          indexLabel="01"
+          artist="Basje"
+          title="SALMA KEBAB"
+          year="2026"
+          status="Uitgebrachte track"
+          role="Productie & co-songwriting"
+          description="Uitgebrachte track waarin elektronica duidelijk hoorbaar is."
+          audioBasePath="/audio/salma-kebab"
+          placeholderFilename="salma-kebab.mp3"
+          cover="/images/salma-kebab.jpg"
+          portfolioLink={{
+            href: '/producer#credits',
+            label: 'Bekijk op rohalfhide.com/producer'
+          }}
+        />
+
+        <ListeningTrackCard
+          indexLabel="02"
+          artist="met Yankuba Conteh"
+          title="Mwendwa"
+          status="Onuitgebrachte amapiano-track (speciaal voor deze sollicitatie)"
+          role="Songwriter, producer & engineer"
+          description="Onuitgebrachte amapiano-track met Yankuba Conteh (eerdere samenwerking: de traditionele Mandinka kora- en vocal-EP Mandinka Fola, 2025)."
+          audioBasePath="/audio/mwendwa"
+          placeholderFilename="mwendwa.mp3"
+        />
+      </div>
+
+      <!-- Compact Song Ideas Vault Block -->
+      <div class="bg-surface-raised/60 rounded-2xl shadow-hairline p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="font-serif font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-surface-ink">
+            Van eerste schets naar track
+          </h2>
+          <p class="font-sans text-sm sm:text-base text-surface-muted leading-relaxed">
+            Meer horen over hoe mijn ideeën in Logic Pro ontstaan, van Acoustic &amp; Soul Sketches (7, o.a. Have a Lead On) tot Synth &amp; Texture Studies (11) en Rhythmic Beds &amp; Grooves (24)? In de Song Ideas Vault staan 42 korte studioschetsen als startpunt voor producties.
+          </p>
+        </div>
+
+        <a
+          href="/producer#song-ideas"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-surface-ink hover:bg-white text-surface-void font-mono font-medium text-xs uppercase tracking-[0.16em] rounded-full shrink-0 transition-colors duration-150 focus-ring"
+        >
+          <span>Bekijk de Song Ideas Vault</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extra Context Inspired by CV & Motivation Letter -->
+  <HaarlemProfile />
+
+  <!-- Minimal Contact Footer -->
+  <footer class="bg-surface-base shadow-divider-t py-12 sm:py-14">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div class="space-y-2">
+        <p class="font-serif font-semibold text-xl text-surface-ink">
+          Ronald van Holst (Ro Halfhide) - Jupiterkade 2 Studio, Den Haag
+        </p>
+        <p class="font-mono text-xs sm:text-sm text-surface-muted flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a
+            href="mailto:halfhide@gmail.com"
+            class="text-accent hover:text-accent-hover underline underline-offset-4 transition-colors duration-150 rounded-sm focus-ring"
+          >halfhide@gmail.com</a>
+          <span aria-hidden="true" class="text-surface-subtle">|</span>
+          <a
+            href="tel:+31628884143"
+            class="hover:text-surface-ink transition-colors duration-150 rounded-sm focus-ring"
+          >+31 6 28884143</a>
+        </p>
+        <p class="font-sans text-sm text-surface-subtle">
+          Beschikbaarheid: 8-16 uur per week (zzp)
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-surface-muted hover:text-surface-ink transition-colors duration-150 rounded-sm focus-ring"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Terug naar rohalfhide.com</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<script src="../scripts/listening-cards.ts"></script>

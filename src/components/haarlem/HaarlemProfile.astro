@@ -1,0 +1,182 @@
+---
+interface TeachingRole {
+  period: string;
+  title: string;
+  description: string;
+}
+
+interface ProductionCreditItem {
+  year: string;
+  artist: string;
+  release: string;
+  format: string;
+  role: string;
+}
+
+const teachingRoles: TeachingRole[] = [
+  {
+    period: '2008 - heden',
+    title: 'Muziekdocent - Muziekcentrum Zuidoost (MZO)',
+    description: 'Geven van muziekles aan basisscholen en een middelbare school in de Bijlmer.'
+  },
+  {
+    period: '2008 - heden',
+    title: "Bandcoach - Wimpie & de Domino's",
+    description: 'Begeleiding van een band met muzikanten met een verstandelijke beperking; meerdere keren opgetreden op Nederlandse nationale televisie.'
+  },
+  {
+    period: 'ca. 2023 - heden',
+    title: 'Organisator - Haagse Open Mic (Amare)',
+    description: 'Organiseren van maandelijkse open mic-sessies op locatie Amare in Den Haag.'
+  },
+  {
+    period: '2005 - ca. 2018',
+    title: 'Mede-oprichter - Amsterdam Songwriters Guild (ASG)',
+    description: 'Opzetten en dragen van een songwriter-community binnen het Nederlandse club- en festivalcircuit, met open mic-sessies en een podcast.'
+  }
+];
+
+const selectedCredits: ProductionCreditItem[] = [
+  {
+    year: '2026',
+    artist: 'Robin Block',
+    release: 'Hello, Sun.',
+    format: 'album',
+    role: 'Co-producer, engineer & drummer'
+  },
+  {
+    year: '2026',
+    artist: 'Basje',
+    release: 'SALMA KEBAB',
+    format: 'single',
+    role: 'Productie & co-songwriting'
+  },
+  {
+    year: '2025',
+    artist: 'Yankuba Conteh',
+    release: 'Mandinka Fola',
+    format: 'EP',
+    role: 'Productie (traditionele Mandinka kora- en vocal-EP)'
+  },
+  {
+    year: '2010',
+    artist: 'Lucky Fonz III',
+    release: 'Hoe Je Honing Maakt',
+    format: 'album',
+    role: 'Albumproductie (meerdere albumproducties voor Lucky Fonz III)'
+  }
+];
+---
+
+<!-- Block A: Coaching, lesgeven & werkwijze -->
+<section class="py-20 bg-surface-base shadow-divider-t">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-4 space-y-4">
+      <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-[-0.035em] leading-[1.08] text-surface-ink">
+        Coaching &amp; onderwijspraktijk
+      </h2>
+      <p class="font-sans font-normal text-sm sm:text-base text-surface-muted leading-relaxed">
+        Als coach en producer help ik studenten hun eigen geluid vinden, keuzes maken in songwriting, arrangement en zang, en een track afmaken. Ik werk gestructureerd met lesplannen, vakbeschrijvingen, assessments en onderwijsadministratie, in het Nederlands en vloeiend Engels.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 space-y-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+        {teachingRoles.map((item) => (
+          <div class="pt-5 shadow-divider-t space-y-2">
+            <span class="block font-mono text-xs text-accent tracking-[0.12em]">
+              {item.period}
+            </span>
+            <h3 class="font-serif font-semibold text-xl text-surface-ink leading-snug">
+              {item.title}
+            </h3>
+            <p class="font-sans text-sm text-surface-muted leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-surface-raised/60 rounded-2xl shadow-hairline p-6 sm:p-7 space-y-5">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Studio, productie &amp; vaardigheden
+        </p>
+        <ul class="space-y-2.5 font-sans text-sm text-surface-muted leading-relaxed">
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">DAW &amp; productie:</strong> Logic Pro op Mac en iPad, beats en samples, drum programming, keys/synths, akoestische en elektrische gitaar, live drums, backing vocals, vocal harmonies en vocal production.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">Afronding &amp; samenwerking:</strong> productiemixen in eigen studio of stem-aanlevering aan een externe mix engineer, en het inzetten van sessiemuzikanten voor bas, strijkers of blazers.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">Onderwijs &amp; talen:</strong> lesplannen opstellen, vakbeschrijvingen, assessments en onderwijsadministratie. Nederlands en Engels (vloeiend).
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block B: Geselecteerde productiecredits & achtergrond -->
+<section class="py-20 bg-surface-void shadow-divider-t">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-4 space-y-6">
+      <div class="space-y-3">
+        <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-[-0.035em] leading-[1.08] text-surface-ink">
+          Credits &amp; achtergrond
+        </h2>
+        <p class="font-sans font-normal text-sm sm:text-base text-surface-muted leading-relaxed">
+          Geen carrière in EDM, wel een brede basis in bands, singer-songwriters en studioproductie.
+        </p>
+      </div>
+
+      <div class="pt-5 shadow-divider-t space-y-3 text-sm text-surface-muted leading-relaxed">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Opleiding
+        </p>
+        <p>
+          <span class="text-surface-ink">Universiteit Twente</span> - Informatica (propedeuse behaald, 1989 - 1993)
+        </p>
+        <p>
+          <span class="text-surface-ink">Conservatorium Enschede</span> - Jazz drums (1999 - 2001, niet afgerond)
+        </p>
+      </div>
+
+      <div class="pt-5 shadow-divider-t space-y-2 text-sm text-surface-muted leading-relaxed">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Podiumervaring (selectie)
+        </p>
+        <p>
+          Live-optredens sinds 2008 op o.a. Noorderslag, Into The Great Wide Open, De Parade, Festival The Brave en Popronde. Optredens met Typhoon en Blaxtar (2009), tournee in Indonesië met Robin Block en nationale tv-optredens met Wimpie &amp; de Domino's en Lucky Fonz III.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-8 bg-surface-raised/50 rounded-2xl shadow-hairline p-6 sm:p-8 divide-y divide-white/[0.06]">
+      {selectedCredits.map((credit) => (
+        <article class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+          <div class="space-y-1 min-w-0">
+            <h3 class="font-serif font-semibold text-xl text-surface-ink leading-snug">
+              {credit.artist} <span class="font-sans font-normal text-surface-muted">- {credit.release} ({credit.format})</span>
+            </h3>
+            <p class="font-sans text-sm text-surface-muted leading-relaxed">
+              {credit.role}
+            </p>
+          </div>
+          <span class="font-mono text-xs text-surface-subtle shrink-0">
+            {credit.year}
+          </span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

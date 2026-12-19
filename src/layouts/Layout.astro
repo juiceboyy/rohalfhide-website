@@ -5,12 +5,18 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  lang?: string;
+  noindex?: boolean;
+  hideChrome?: boolean;
 }
 
 const {
   title = "Ro Halfhide - Singer-Songwriter & Producer",
   description = "Ro Halfhide is an alternative pop singer-songwriter and producer from The Netherlands. Heartfelt soulful pop exploring hope, human connection, and belonging.",
-  image = "/images/hero-portrait.jpg"
+  image = "/images/hero-portrait.jpg",
+  lang = "en",
+  noindex = false,
+  hideChrome = false
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
@@ -18,10 +24,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://rohalfhi
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="any" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -51,8 +58,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://rohalfhi
     <meta property="og:image" content={image} />
   </head>
   <body class="bg-surface-void text-surface-ink min-h-screen flex flex-col font-sans font-normal">
-    <!-- Architectural Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-surface-void/85 backdrop-blur-xl shadow-divider-b">
+    {!hideChrome && (
+      <header class="fixed top-0 left-0 right-0 z-50 bg-surface-void/85 backdrop-blur-xl shadow-divider-b">
       <div class="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
         <!-- Brand Wordmark -->
         <a href="/" aria-label="Ro Halfhide Home" class="inline-flex items-center rounded-sm focus-ring">
@@ -130,14 +137,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://rohalfhi
         </a>
         <a href="/#contact" class="block py-1 text-accent rounded-sm focus-ring">Contact</a>
       </div>
-    </header>
+      </header>
+    )}
 
-    <main class="flex-grow pt-16">
+    <main class={hideChrome ? 'flex-grow' : 'flex-grow pt-16'}>
       <slot />
     </main>
 
-    <!-- Editorial Footer -->
-    <footer class="bg-surface-void shadow-divider-t text-surface-muted py-16">
+    {!hideChrome && (
+      <footer class="bg-surface-void shadow-divider-t text-surface-muted py-16">
       <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-4">
           <img
@@ -166,7 +174,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://rohalfhi
           &copy; {currentYear} Ro Halfhide
         </p>
       </div>
-    </footer>
+      </footer>
+    )}
 
     <script>
       import '../scripts/form-validation';
