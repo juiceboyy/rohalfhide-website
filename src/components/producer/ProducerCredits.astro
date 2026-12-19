@@ -15,7 +15,9 @@ function extractYouTubeId(url?: string): string | null {
 }
 
 const { credits } = Astro.props;
-const publishedCredits = credits.filter((c) => !c.draft);
+const publishedCredits = credits
+  .filter((c) => !c.draft)
+  .sort((a, b) => (parseInt(a.year, 10) || 0) - (parseInt(b.year, 10) || 0));
 ---
 
 <section id="credits" class="py-24 bg-surface-void shadow-divider-t">

@@ -760,17 +760,6 @@
       "draft": false
     },
     {
-      "id": "credit-basje-salma-kebab",
-      "title": "SALMA KEBAB",
-      "artist": "Basje",
-      "role": "Production & Co-Songwriting",
-      "year": "2026",
-      "cover": "/images/salma-kebab.jpg",
-      "youtubeUrl": "https://www.youtube.com/watch?v=qHDvcVP_Ab4",
-      "notes": "Production and co-songwriting for Dutch artist Basje.",
-      "draft": false
-    },
-    {
       "id": "credit-yankuba-conteh-mandinka-fola",
       "title": "Mandinka Fola",
       "artist": "Yankuba Conteh",
@@ -779,6 +768,17 @@
       "cover": "/images/mandinka-fola.jpg",
       "youtubeUrl": "https://www.youtube.com/watch?v=uBwVOXAlQ5Y",
       "notes": "Traditional Mandinka kora and vocal EP produced at Jupiterkade 2 Studio.",
+      "draft": false
+    },
+    {
+      "id": "credit-basje-salma-kebab",
+      "title": "SALMA KEBAB",
+      "artist": "Basje",
+      "role": "Production & Co-Songwriting",
+      "year": "2026",
+      "cover": "/images/salma-kebab.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qHDvcVP_Ab4",
+      "notes": "Production and co-songwriting for Dutch artist Basje.",
       "draft": false
     }
   ],
