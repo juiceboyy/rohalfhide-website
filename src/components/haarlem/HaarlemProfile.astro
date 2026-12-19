@@ -1,0 +1,125 @@
+---
+interface TeachingRole {
+  period: string;
+  title: string;
+  description: string;
+}
+
+const teachingRoles: TeachingRole[] = [
+  {
+    period: '2008 - heden',
+    title: 'Muziekdocent - Muziekcentrum Zuidoost (MZO)',
+    description: 'Geven van muziekles aan basisscholen en een middelbare school in de Bijlmer.'
+  },
+  {
+    period: '2008 - heden',
+    title: "Bandcoach - Wimpie & de Domino's",
+    description: 'Begeleiding van een band met muzikanten met een verstandelijke beperking; meerdere keren opgetreden op Nederlandse nationale televisie.'
+  },
+  {
+    period: 'ca. 2023 - heden',
+    title: 'Organisator - Haagse Open Mic (Amare)',
+    description: 'Organiseren van maandelijkse open mic-sessies op locatie Amare in Den Haag.'
+  },
+  {
+    period: '2005 - ca. 2018',
+    title: 'Mede-oprichter - Amsterdam Songwriters Guild (ASG)',
+    description: 'Opzetten en dragen van een songwriter-community binnen het Nederlandse club- en festivalcircuit, met open mic-sessies en een podcast.'
+  }
+];
+---
+
+<!-- Block A: Coaching, lesgeven & werkwijze -->
+<section class="py-20 bg-surface-base shadow-divider-t">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-4 space-y-4">
+      <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-[-0.035em] leading-[1.08] text-surface-ink">
+        Coaching &amp; onderwijspraktijk
+      </h2>
+      <p class="font-sans font-normal text-sm sm:text-base text-surface-muted leading-relaxed">
+        Als coach en producer help ik studenten hun eigen geluid vinden, keuzes maken in songwriting, arrangement en zang, en een track afmaken. Ik werk met lesplannen en begeleid in het Nederlands en vloeiend Engels.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 space-y-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+        {teachingRoles.map((item) => (
+          <div class="pt-5 shadow-divider-t space-y-2">
+            <span class="block font-mono text-xs text-accent tracking-[0.12em]">
+              {item.period}
+            </span>
+            <h3 class="font-serif font-semibold text-xl text-surface-ink leading-snug">
+              {item.title}
+            </h3>
+            <p class="font-sans text-sm text-surface-muted leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-surface-raised/60 rounded-2xl shadow-hairline p-6 sm:p-7 space-y-5">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Studio, productie &amp; vaardigheden
+        </p>
+        <ul class="space-y-2.5 font-sans text-sm text-surface-muted leading-relaxed">
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">DAW &amp; productie:</strong> Logic Pro op Mac en iPad, beats en samples, drum programming, keys/synths, akoestische en elektrische gitaar, live drums, backing vocals, vocal harmonies en vocal production.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">Afronding &amp; samenwerking:</strong> productiemixen in eigen studio of stem-aanlevering aan een externe mix engineer, en het inzetten van sessiemuzikanten voor bas, strijkers of blazers.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-accent pt-0.5" aria-hidden="true">/</span>
+            <span>
+              <strong class="font-medium text-surface-ink">Onderwijs &amp; talen:</strong> lesplannen opstellen. Nederlands en Engels (vloeiend).
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block B: Achtergrond -->
+<section class="py-20 bg-surface-void shadow-divider-t">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-4 space-y-3">
+      <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-[-0.035em] leading-[1.08] text-surface-ink">
+        Achtergrond
+      </h2>
+      <p class="font-sans font-normal text-sm sm:text-base text-surface-muted leading-relaxed">
+        Geen carrière in EDM, wel een brede basis in bands, singer-songwriters en studioproductie.
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+      <div class="pt-5 shadow-divider-t space-y-3 text-sm text-surface-muted leading-relaxed">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Opleiding
+        </p>
+        <p>
+          <span class="text-surface-ink">Universiteit Twente</span> - Informatica (propedeuse behaald, 1989 - 1993)
+        </p>
+        <p>
+          <span class="text-surface-ink">Conservatorium Enschede</span> - Jazz drums (1999 - 2001, niet afgerond)
+        </p>
+      </div>
+
+      <div class="pt-5 shadow-divider-t space-y-2 text-sm text-surface-muted leading-relaxed">
+        <p class="font-mono font-medium text-xs uppercase tracking-[0.18em] text-surface-subtle">
+          Podiumervaring (selectie)
+        </p>
+        <p>
+          Live-optredens sinds 2008 op o.a. Noorderslag, Into The Great Wide Open, De Parade, Festival The Brave en Popronde. Optredens met Typhoon en Blaxtar (2009), tournee in Indonesië met Robin Block en nationale tv-optredens met Wimpie &amp; de Domino's en Lucky Fonz III.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
