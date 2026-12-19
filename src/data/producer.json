@@ -771,6 +771,17 @@
       "draft": false
     },
     {
+      "id": "credit-robin-block-hello-sun",
+      "title": "Hello, Sun.",
+      "artist": "Robin Block",
+      "role": "Co-Producer (with Robin Block) & Engineer",
+      "year": "2026",
+      "cover": "/images/hello-sun.jpg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HC7Bb_4pw8A",
+      "notes": "Full album production and engineering alongside Robin Block.",
+      "draft": false
+    },
+    {
       "id": "credit-basje-salma-kebab",
       "title": "SALMA KEBAB",
       "artist": "Basje",
