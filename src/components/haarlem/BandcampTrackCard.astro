@@ -7,6 +7,7 @@ interface Props {
   description: string;
   trackUrl: string;
   embedUrl?: string;
+  cover?: string;
 }
 
 const {
@@ -16,19 +17,31 @@ const {
   status,
   description,
   trackUrl,
-  embedUrl
+  embedUrl,
+  cover
 } = Astro.props;
 ---
 
 <article class="bg-surface-raised/70 rounded-2xl shadow-hairline p-6 sm:p-7 flex flex-col justify-between gap-6">
   <div class="space-y-4">
     <div class="flex items-start gap-4">
-      <div
-        aria-hidden="true"
-        class="w-16 h-16 rounded-xl bg-surface-base shadow-hairline flex items-center justify-center shrink-0"
-      >
-        <span class="font-mono text-sm tracking-[0.12em] text-accent">{indexLabel}</span>
-      </div>
+      {cover ? (
+        <img
+          src={cover}
+          alt={`${artist} - ${title}`}
+          width="64"
+          height="64"
+          loading="eager"
+          class="w-16 h-16 rounded-xl object-cover bg-surface-base shadow-hairline shrink-0"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          class="w-16 h-16 rounded-xl bg-surface-base shadow-hairline flex items-center justify-center shrink-0"
+        >
+          <span class="font-mono text-sm tracking-[0.12em] text-accent">{indexLabel}</span>
+        </div>
+      )}
 
       <div class="min-w-0 space-y-1">
         <p class="font-mono text-xs text-surface-subtle leading-snug">
