@@ -10,6 +10,7 @@
  * Voeg deze route niet toe aan het hoofdmenu of een sitemap.
  */
 import Layout from '../layouts/Layout.astro';
+import BandcampTrackCard from '../components/haarlem/BandcampTrackCard.astro';
 import ListeningTrackCard from '../components/haarlem/ListeningTrackCard.astro';
 import HaarlemProfile from '../components/haarlem/HaarlemProfile.astro';
 ---
@@ -43,7 +44,7 @@ import HaarlemProfile from '../components/haarlem/HaarlemProfile.astro';
     </div>
   </div>
 
-  <!-- Header / Intro + Two Listening Cards -->
+  <!-- Header / Intro + Three Listening Cards -->
   <section class="py-12 sm:py-16 lg:py-20 bg-surface-void">
     <div class="max-w-6xl mx-auto px-6 lg:px-8 space-y-10 sm:space-y-12">
       <div class="space-y-4 max-w-3xl">
@@ -61,14 +62,25 @@ import HaarlemProfile from '../components/haarlem/HaarlemProfile.astro';
         </p>
 
         <p class="font-sans font-normal text-base sm:text-lg text-surface-muted leading-relaxed max-w-2xl pt-1">
-          Mijn basis ligt bij bands en singer-songwriters, maar in mijn studio werk ik veel met beats, samples en synths in Logic Pro (Mac en iPad). Op deze pagina staan twee voorbeelden waarin elektronica duidelijk hoorbaar is.
+          Mijn basis ligt bij bands en singer-songwriters, maar in mijn studio werk ik veel met beats, samples en synths in Logic Pro (Mac en iPad). Op deze pagina staan drie voorbeelden waarin elektronica duidelijk hoorbaar is.
         </p>
       </div>
 
-      <!-- Two Equal Listening Example Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        <ListeningTrackCard
+      <!-- Three Equal Listening Example Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <BandcampTrackCard
           indexLabel="01"
+          artist="Drroomgordijnen"
+          title="Iedereen heeft wat"
+          status="Uitgebrachte electropoptrack (2022)"
+          description="Van het album Het Gebeuren. Mijn rol op het album: programmering en productie."
+          trackUrl="https://alleshelptpublicaties.bandcamp.com/track/iedereen-heeft-wat-2"
+          embedUrl="https://bandcamp.com/EmbeddedPlayer/track=541062809/size=small/bgcol=333333/linkcol=d4954a/artwork=none/transparent=true/"
+          cover="/images/iedereen-heeft-wat.jpg"
+        />
+
+        <ListeningTrackCard
+          indexLabel="02"
           artist="Basje"
           title="SALMA KEBAB"
           year="2026"
@@ -85,7 +97,7 @@ import HaarlemProfile from '../components/haarlem/HaarlemProfile.astro';
         />
 
         <ListeningTrackCard
-          indexLabel="02"
+          indexLabel="03"
           artist="met Yankuba Conteh"
           title="Mwendwa"
           status="Onuitgebrachte amapiano-track (speciaal voor deze sollicitatie)"

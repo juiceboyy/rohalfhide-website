@@ -121,12 +121,12 @@ function initProducerCredits(): void {
       window.dispatchEvent(new CustomEvent('ro-media:play', { detail: { source: 'credit-preview' } }));
 
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&color=white&iv_load_policy=3`;
       iframe.title = title;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
-      iframe.className = 'w-full h-[120px] block border-0';
+      iframe.className = 'w-full h-full block border-0';
 
       slot.appendChild(iframe);
       slot.classList.remove('hidden');
