@@ -15,6 +15,20 @@ export default async (req, context) => {
     return Response.json({ error: 'Invalid request payload.' }, { status: 400 });
   }
 
+  // Honeypot trap for bots
+  const hasHoneypot = [body?.['bot-field'], body?.botField, body?.website].some((val) =>
+    typeof val === 'string' ? val.trim().length > 0 : Boolean(val)
+  );
+  if (hasHoneypot) {
+    return Response.json(
+      {
+        ok: true,
+        message: 'Subscribed successfully.',
+      },
+      { status: 200 }
+    );
+  }
+
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!email || !EMAIL_REGEX.test(email)) {
     return Response.json({ error: 'Please provide a valid email address.' }, { status: 400 });

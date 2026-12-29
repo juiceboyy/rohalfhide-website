@@ -56,6 +56,10 @@
           </div>
 
           <div id="brevo-status" role="status" aria-live="polite" class="hidden font-mono text-xs pt-2"></div>
+
+          <p class="hidden" aria-hidden="true">
+            <label>Don't fill this out: <input type="text" name="bot-field" id="brevo-bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
         </form>
       </div>
     </div>
@@ -67,6 +71,7 @@
     const brevoForm = document.getElementById('brevo-form') as HTMLFormElement | null;
     const statusEl = document.getElementById('brevo-status');
     const emailInput = document.getElementById('brevo-email') as HTMLInputElement | null;
+    const botFieldInput = document.getElementById('brevo-bot-field') as HTMLInputElement | null;
     const submitBtn = document.getElementById('brevo-submit') as HTMLButtonElement | null;
 
     if (!brevoForm || !statusEl || !submitBtn) return;
@@ -79,6 +84,7 @@
       }
 
       const email = emailInput?.value.trim() || '';
+      const botField = botFieldInput?.value || '';
       if (!email) return;
 
       const originalLabel = submitBtn.textContent || 'Subscribe';
@@ -91,7 +97,7 @@
         const response = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, 'bot-field': botField }),
         });
 
         const data = await response.json().catch(() => ({}));
